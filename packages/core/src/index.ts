@@ -2455,7 +2455,8 @@ async function main() {
   const channelAgentOf = byChannel(channelRecords, accountAgentOf);
   const hookAgentOf = byAccount(accounts, accountAgentOf, channelAgentOf);
   const { RomeCloudMailProvider } = await import("./connections/kinds/email/rome-cloud-mail.js");
-  const mailProvider = new RomeCloudMailProvider();
+  const mailProvider =
+    (await import("./selfhost/ses-mail.js")).selfhostMailProvider() ?? new RomeCloudMailProvider();
   // The Slack accounts people connect in Settings → Team.
   const teamSlackAccounts = slackAccounts(db, accountProfilesRepo);
   const slackAppCloud = romeCloudSlackApp(config.slackGatewayUrl);
